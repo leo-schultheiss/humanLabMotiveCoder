@@ -66,6 +66,7 @@ if __name__ == "__main__":
     predictions, probabilities = run_predictions(model, dataset)
 
     dataset["pred_coding"] = predictions
+    # todo perhaps write proabability for each class into its own column
     dataset["probabilities"] = probabilities
 
     logging.info(f"Writing dataset with predictions to {args.output_file}")
