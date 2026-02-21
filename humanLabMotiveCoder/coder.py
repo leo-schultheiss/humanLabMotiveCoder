@@ -41,7 +41,7 @@ def run_predictions(model, dataset):
         prediction = tensor_to_winter_coding(prediction)
 
         predictions.append(prediction)
-        probabilities.append(probability.item())
+        probabilities.append(probability.tolist())
 
     return predictions, probabilities
 
