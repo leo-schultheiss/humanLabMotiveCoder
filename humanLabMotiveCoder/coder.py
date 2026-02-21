@@ -33,11 +33,15 @@ def run_predictions(model, dataset):
     probabilities = []
 
     for sentence in tqdm(dataset["sentence"]):
-        prediction = model(sentence)
         probability = model.predict_proba(sentence)
+
+        # create one-hot vector from probability at maximum probability
+        prediction = torch.zeros(4)
+        prediction[torch.argmax(probability)] = 1
         prediction = tensor_to_winter_coding(prediction)
+
         predictions.append(prediction)
-        probabilities.append(probability)
+        probabilities.append(probability.item())
 
     return predictions, probabilities
 
