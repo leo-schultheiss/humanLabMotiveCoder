@@ -1,0 +1,4 @@
+.idea/
+inquisit_files/*.dat
+inquisit_files/*.iqdat
+**/*.csv
