@@ -18,7 +18,17 @@ human_lab_codings = [
     'null'
 ]
 
-def human_lab_to_winter_code(human_lab_code):
+
+def human_lab_to_winter_code(human_lab_code: str) -> str:
+    """
+    Converts a human-labeled code into its corresponding winter code.
+
+    :param human_lab_code: The human-labeled code to be converted.
+    :type human_lab_code: str
+    :return: The corresponding winter code.
+    :rtype: str
+    :raises ValueError: If the provided `human_lab_code` is not recognized in the predefined set.
+    """
     if human_lab_code in ['CA', 'SA', 'AT']:
         return 'aff'
     elif human_lab_code in ['CYN', 'NRA', 'DLG']:
